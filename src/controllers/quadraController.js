@@ -2,7 +2,9 @@ const db = require('../config/database');
 
 const STATUS = ['ativa', 'manutencao', 'inativa'];
 const COBERTURAS = ['coberta', 'descoberta'];
-const URL_REGEX = /^https?:\/\/\S+$/i;
+// Endereço de foto: http(s)://... ou caminho do próprio site (ex.: /fotos/quadras/rgm/gol.jpg,
+// fotos fixas que ficam no front). "//" ou "/\" no início (o navegador lê como outro domínio) não vale.
+const URL_REGEX = /^(?:https?:\/\/\S+|\/(?![/\\])\S+)$/i;
 const MAX_COMODIDADES = 30;
 
 // mysql2 já entrega JSON como array; o fallback cobre bancos que guardam JSON como texto
